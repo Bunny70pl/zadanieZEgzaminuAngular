@@ -1,0 +1,19 @@
+<h3>Kategorie zdjec</h3>
+<div class="form-check form-switch form-check-inline ">
+ <input class="form-check-input" type="checkbox" id="ctrId" [(ngModel)] = "kwiatyBool">  <label class="form-check-label">Kwiaty</label> </div>
+<div class="form-check form-switch form-check-inline ">
+ <input class="form-check-input" type="checkbox" id=" ctrId2" [(ngModel)] = "zwierzetaBool">  <label class="form-check-label">Zwierzeta</label> </div> 
+ <div class="form-check form-switch form-check-inline ">
+ <input class="form-check-input" type="checkbox" id=" ctrId3" [(ngModel)] = "samochodyBool">  <label class="form-check-label" >Samocohdy</label> </div> 
+ 
+ <div>
+@for (item of zdjecia; track $index) {
+    @if((samochodyBool && item.category == 3) || (zwierzetaBool && item.category == 2) || (kwiatyBool && item.category == 1) ){
+    <div class = "divyZeZdjeciami">
+    <p><img src="assets/{{item.filename}}" alt="{{item.alt}}"></p>
+    <p>Pobran: {{item.downloads}}</p>
+    <p><button (click)="polub(item.id)" type="button" class="btn btn-success">Pobierz</button></p>
+    </div>
+    }
+}
+ </div>
